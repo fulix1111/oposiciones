@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Oposiciones Asturias y España</title>
-<meta name="claude:search" content="Buscador de oposiciones y convocatorias de empleo público en Asturias y toda España, con histórico por años, filtros por tipo, grupo y estado, y fichas que explican cada oposición: dificultad, sueldo orientativo y temario habitual. Muestra datos de ejemplo hasta conectar el BOE y el BOPA.">
+<title>Plaza Clara · Oposiciones en Asturias y España</title>
+<meta name="claude:search" content="Guía y buscador de oposiciones en Asturias y toda España, organizada por organismo (administración, seguridad, justicia, educación, sanidad, hacienda y más). Explica requisitos, grupos, exámenes y temarios con enlaces a fuentes oficiales, y muestra convocatorias del BOE y el BOPA. Creado por Félix Blanco González.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#fbfcfa;--side:#f3f6f1;--surf:#fff;--ink:#14231d;--mut:#667a70;--line:#e1e8df;--acc:#2f7a5c;--accbg:#e3efe4;--hero:#17362c;--lime:#d3e88f;--warn:#7a5200;--warnbg:#fbefd2;--shut:#667a70;--shutbg:#edf1ec;color-scheme:light}
@@ -76,8 +76,34 @@ details[open] summary::after{content:"–"}
 .guia section{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .guia p,.guia li{max-width:68ch}.guia ul,.guia ol{margin:6px 0 0;padding-left:20px}.bl{color:var(--mut)}
 footer{color:var(--mut);font-size:13px;padding:0 0 30px}
+.sec{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;font:inherit;color:inherit}
+.sec i{font-style:normal;width:46px;height:46px;border-radius:14px;background:var(--hero);color:var(--lime);display:grid;place-items:center;font-size:20px;flex:none}
+.sec b{display:block;font-size:17px}.sec small{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding:6px 0 24px}
+.lk{display:inline-block;margin:4px 8px 0 0;padding:5px 12px;border-radius:99px;background:var(--accbg);color:var(--acc);font-size:13px;font-weight:700;text-decoration:none}
+.caja{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 14px}
+.caja.ok{border-color:var(--acc)}
+.volver{background:none;border:0;color:var(--acc);font:700 15px Manrope,sans-serif;cursor:pointer;padding:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.verif{font-size:12px;font-weight:800;color:var(--acc);background:var(--accbg);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+.pend{color:var(--mut);font-size:14px}
 [hidden]{display:none!important}
 @media (max-width:860px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 14px;gap:12px}.nota,.enl{display:none}nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}nav button{padding:10px 14px}.main{padding:16px 16px 24px}.hero{grid-template-columns:1fr;padding:28px 24px}.hero svg{display:none}}
+
+:root{--hero:#1d2f5a;--lime:#ffc857}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fb;--side:#eef1f8;--acc:#2b5fa8;--accbg:#e1e9f8;--line:#dde3ef}}
+.logo{background:#1d2f5a;color:#ffc857}.cta{color:#1d2f5a}.btn{background:#1d2f5a;color:#ffc857}
+.autor{font-size:13px;color:var(--mut);margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.autor b{color:var(--ink)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 18px}
+.area{background:var(--surf);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.area[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}.area span{font-size:26px;display:block}.area b{display:block}
+.cab{border-left:6px solid var(--c);background:var(--surf);border-radius:16px;padding:16px 20px;margin-bottom:12px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cab p{margin:4px 0 0;max-width:68ch}
+.hechos{display:grid;gap:8px}.h{display:grid;grid-template-columns:150px 1fr auto;gap:4px 12px;align-items:baseline;background:var(--side);border-radius:12px;padding:10px 12px;font-size:14px}
+.h b{color:var(--mut);font-weight:600}.h a{color:var(--acc);font-weight:700;white-space:nowrap;text-decoration:none}
+.nt{font-size:13px;color:var(--mut)}
+.op summary small{display:block;font-weight:500;color:var(--mut)}
+@media (max-width:600px){.h{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -87,81 +113,122 @@ footer{color:var(--mut);font-size:13px;padding:0 0 30px}
 <nav role="tablist">
 <button role="tab" id="t1" aria-selected="true" aria-controls="p1"><span class="ic" aria-hidden="true">▤</span>Convocatorias<span class="n" id="nc">0</span></button>
 <button role="tab" id="t0" aria-selected="false" aria-controls="p0"><span class="ic" aria-hidden="true">↗</span>Empieza aquí</button>
-<button role="tab" id="t2" aria-selected="false" aria-controls="p2"><span class="ic" aria-hidden="true">◫</span>Oposiciones y temarios</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2"><span class="ic" aria-hidden="true">◫</span>Oposiciones por organismo</button>
 </nav>
-<div class="nota">La información oficial siempre manda. Comprueba las bases antes de inscribirte.</div>
-<div class="enl"><a href="https://sede.asturias.es/bopa" target="_blank" rel="noopener">↗ BOPA oficial</a><a href="https://www.boe.es" target="_blank" rel="noopener">↗ BOE oficial</a></div>
+<div class="nota">Lo oficial manda. Cada dato importante lleva un enlace a su fuente: compruébalo antes de inscribirte.</div>
+<div class="enl"><a href="https://www.asturias.es/bopa" target="_blank" rel="noopener">↗ BOPA oficial</a><a href="https://www.boe.es" target="_blank" rel="noopener">↗ BOE oficial</a></div>
+<div class="nota" style="margin-top:auto">Creado por<br><b>Félix Blanco González</b></div>
 </aside>
 <div class="main">
 <div class="top"><span id="fecha"></span><span class="pill">Datos oficiales</span></div>
 <p class="aviso" id="aviso" hidden>Todavía no hay datos reales cargados: estas convocatorias son ejemplos. Aparecerán las del BOE y el BOPA tras la primera actualización.</p>
 <main>
-<section id="p0" role="tabpanel" aria-labelledby="t0" hidden><div class="guia">
-<section><h2>¿Qué es una oposición?</h2><p>Es el proceso público con el que las administraciones (Estado, Principado, ayuntamientos, sanidad, educación…) eligen a su personal. Cualquiera que cumpla los requisitos puede presentarse y las plazas se asignan por nota, con igualdad de oportunidades. Quien aprueba y obtiene plaza consigue un empleo estable, normalmente de funcionario de carrera o de personal laboral fijo.</p></section>
-<section><h2>¿Para qué sirve y qué ofrece?</h2><ul><li>Estabilidad: la plaza es fija, no depende de renovaciones de contrato.</li><li>Sueldo y condiciones conocidos de antemano, según el grupo (A1, A2, C1, C2 o E).</li><li>Vacaciones, permisos y posibilidad de conciliar mejor que en muchos empleos privados.</li><li>Posibilidad de ascender de grupo con promoción interna.</li></ul><p>A cambio, exige preparación larga y no hay garantía de plaza: se compite contra muchos aspirantes.</p></section>
-<section><h2>Los grupos, explicados</h2><ul><li><b>A1</b>: grado, licenciatura o ingeniería. Puestos técnicos y de dirección.</li><li><b>A2</b>: grado o diplomatura. Gestión y apoyo técnico.</li><li><b>C1</b>: Bachillerato o FP de grado medio. Administrativos, policías, bomberos.</li><li><b>C2</b>: ESO. Auxiliares administrativos y auxilio judicial.</li><li><b>E</b>: sin titulación específica. Subalternos y operarios.</li></ul></section>
-<section><h2>Cómo elegir tu oposición</h2><ol><li><b>Mira tu titulación.</b> Marca el grupo al que puedes optar hoy. Con una oposición de grupo inferior puedes empezar y subir después.</li><li><b>Piensa cuánto tiempo puedes estudiar.</b> Un auxiliar puede prepararse en 6–12 meses; un grupo A1 suele requerir varios años.</li><li><b>Decide dónde quieres trabajar.</b> Estatal (toda España), autonómica (Asturias) o local (un ayuntamiento concreto).</li><li><b>Compara plazas y ritmo de convocatorias.</b> Pocas plazas y mucha competencia significan más tiempo. Mira el histórico de esta web.</li><li><b>Piensa en tu vocación.</b> Se estudia mucho mejor lo que te interesa: ofrecen trabajo muy distinto un juzgado, un colegio o un parque de bomberos.</li></ol></section>
-<section><h2>Cómo informarte de verdad</h2><ul><li>Lee las <b>bases de la convocatoria</b> en el BOE o el BOPA: son la única fuente fiable de requisitos, temario, plazos y tasas.</li><li>Consulta la <b>Oferta de Empleo Público (OEP)</b> anual: dice cuántas plazas habrá antes de que salgan las convocatorias.</li><li>Mira los exámenes de años anteriores, que se publican en las webs de cada organismo.</li><li>Desconfía de quien prometa plaza segura. Una academia puede ayudarte, pero no es obligatoria: muchas personas aprueban con preparador o por libre.</li></ul></section>
-<section><h2>Cómo y cuándo inscribirte</h2><ol><li>El proceso empieza cuando se publica la convocatoria en el BOE (estatal) o el BOPA (Asturias).</li><li>El plazo de solicitud suele ser de <b>20 días hábiles</b> en convocatorias estatales, a contar desde el día siguiente a la publicación. En ayuntamientos varía y suele ser menor.</li><li>La solicitud se presenta por internet en la sede electrónica del organismo, con certificado digital, Cl@ve o DNI electrónico. Para las estatales existe el servicio de Inscripción en Procesos Selectivos.</li><li>Hay que pagar una <b>tasa de examen</b>. Suele haber exención o bonificación para desempleados, familias numerosas y personas con discapacidad, siempre que se justifique.</li><li>Después se publican las listas de admitidos y excluidos, con unos días para subsanar errores.</li></ol><p><b>Consejo:</b> no esperes a que salga la convocatoria para empezar a estudiar. Cuando se publica, el plazo es corto.</p></section>
-<section><h2>Cómo suele ser el año de una oposición</h2><ul><li>Se aprueba la OEP, con el número de plazas.</li><li>Meses después se publica la convocatoria y se abre el plazo.</li><li>Se publican las listas y la fecha del examen.</li><li>Hay exámenes, listas de aprobados y, si procede, fase de méritos.</li><li>Quienes aprueban eligen destino y toman posesión.</li></ul></section>
-<section><h2>Errores frecuentes</h2><ul><li>Presentar documentación o solicitud fuera de plazo.</li><li>No revisar si se cumple la titulación exigida en la fecha que marcan las bases.</li><li>Estudiar un temario antiguo: confirma siempre el temario de la convocatoria vigente.</li><li>Querer abarcarlo todo: es mejor centrarte en una oposición cada vez.</li></ul></section>
-</div></section>
-<section id="p1" role="tabpanel" aria-labelledby="t1">
-<div class="hero"><div><div class="eyebrow">TU PRÓXIMO PASO EMPIEZA AQUÍ</div><h1>Encuentra una oposición <span>que encaje contigo.</span></h1><p>Convocatorias oficiales y guías claras para que sepas qué te espera antes de empezar.</p><a class="cta" href="#filtros">Explorar convocatorias ↘</a></div>
-<svg viewBox="0 0 260 230" aria-hidden="true"><circle cx="170" cy="70" r="58" fill="#c3da7a"/><ellipse cx="190" cy="250" rx="170" ry="90" fill="#2f5e4c"/><polygon points="40,110 130,70 220,110" fill="#ece8d6"/><rect x="48" y="112" width="164" height="12" fill="#ece8d6"/><g fill="#e4dfca"><rect x="58" y="126" width="20" height="70"/><rect x="96" y="126" width="20" height="70"/><rect x="144" y="126" width="20" height="70"/><rect x="182" y="126" width="20" height="70"/></g><rect x="40" y="196" width="180" height="16" fill="#d3ceb6"/></svg></div>
-<div class="accesos"><button class="acc" data-q="ast"><i>◎</i><span><b>Asturias</b><small>BOPA + administración local</small></span></button><button class="acc" data-q="esp"><i>↗</i><span><b>Ámbito estatal</b><small>Convocatorias publicadas en BOE</small></span></button><button class="acc" data-q="his"><i>◷</i><span><b>Histórico</b><small>Consulta por año de publicación</small></span></button></div>
 
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="hero"><div><div class="eyebrow">TU PRÓXIMO PASO EMPIEZA AQUÍ</div><h1>Encuentra una oposición <span>que encaje contigo.</span></h1><p>Convocatorias oficiales y explicaciones sencillas, para que sepas qué te espera antes de empezar.</p><a class="cta" href="#filtros">Ver convocatorias ↘</a></div>
+<svg viewBox="0 0 260 230" aria-hidden="true"><circle cx="170" cy="70" r="58" fill="#c3da7a"/><ellipse cx="190" cy="250" rx="170" ry="90" fill="#2f5e4c"/><polygon points="40,110 130,70 220,110" fill="#ece8d6"/><rect x="48" y="112" width="164" height="12" fill="#ece8d6"/><g fill="#e4dfca"><rect x="58" y="126" width="20" height="70"/><rect x="96" y="126" width="20" height="70"/><rect x="144" y="126" width="20" height="70"/><rect x="182" y="126" width="20" height="70"/></g><rect x="40" y="196" width="180" height="16" fill="#d3ceb6"/></svg></div>
+<div class="accesos"><button class="acc" data-q="ast"><i>◎</i><span><b>Asturias</b><small>BOPA y ayuntamientos</small></span></button><button class="acc" data-q="esp"><i>↗</i><span><b>Toda España</b><small>Publicadas en el BOE</small></span></button><button class="acc" data-q="his"><i>◷</i><span><b>Años anteriores</b><small>Busca por año</small></span></button></div>
 <div class="filtros" id="filtros">
 <div class="q"><label for="fq">Buscar</label><input id="fq" type="search" placeholder="Ejemplo: auxiliar, Oviedo, Gijón…"></div>
-<div><label for="fa">Ámbito</label><select id="fa"><option value="">Todos</option><option>Asturias</option><option>España</option></select></div>
-<div><label for="ft">Tipo de oposición</label><select id="ft"></select></div>
+<div><label for="fa">Dónde</label><select id="fa"><option value="">Todos</option><option>Asturias</option><option>España</option></select></div>
+<div><label for="ft">Organismo</label><select id="ft"></select></div>
 <div><label for="fy">Año</label><select id="fy"></select></div>
 <div><label for="fg">Grupo</label><select id="fg"><option value="">Todos</option><option>A1</option><option>A2</option><option>C1</option><option>C2</option><option>E</option></select></div>
-<div><label for="fe">Estado</label><select id="fe"><option value="">Todas</option><option value="ab">Plazo abierto</option><option value="ce">Plazo cerrado</option></select></div>
+<div><label for="fe">Plazo</label><select id="fe"><option value="">Todos</option><option value="ab">Abierto</option><option value="ce">Cerrado</option></select></div>
 </div>
 <p class="cuenta" id="cuenta" aria-live="polite"></p>
 <div class="lista" id="lista"></div>
 </section>
 
+<section id="p0" role="tabpanel" aria-labelledby="t0" hidden><div class="guia">
+<section><h2>¿Qué es una oposición?</h2><p>Es un examen público para conseguir un trabajo fijo en una administración: el Estado, el Principado de Asturias o un ayuntamiento. Se presenta quien cumple los requisitos y las plazas se dan por nota.</p></section>
+<section><h2>¿Para qué sirve?</h2><ul><li>Para tener un empleo estable, que no depende de renovar contratos.</li><li>Para saber de antemano tu sueldo y tus condiciones.</li><li>Para poder subir de grupo más adelante con la promoción interna.</li></ul><p>A cambio, hay que estudiar mucho y no se garantiza la plaza.</p></section>
+<section><h2>Los grupos: A1, A2, C1, C2 y E</h2><p>El grupo depende de tu titulación y marca el nivel del puesto y el sueldo. Está fijado en la ley del empleo público (<a class="lk" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719" target="_blank" rel="noopener">Ver la ley (TREBEP) ↗</a>).</p>
+<table><tr><th>Grupo</th><th>Titulación</th><th>Sueldo bruto orientativo al año</th></tr>
+<tr><td>A1</td><td>Grado, licenciatura o ingeniería</td><td>30.000–45.000 €</td></tr>
+<tr><td>A2</td><td>Grado o diplomatura</td><td>26.000–36.000 €</td></tr>
+<tr><td>C1</td><td>Bachillerato o FP de grado medio</td><td>22.000–30.000 €</td></tr>
+<tr><td>C2</td><td>ESO</td><td>19.000–25.000 €</td></tr>
+<tr><td>E</td><td>Sin titulación específica</td><td>17.000–21.000 €</td></tr></table>
+<p class="pend">Los sueldos son una estimación mía, no un dato oficial: cambian cada año y según el puesto. Consulta las retribuciones actuales en el <a class="lk" href="https://www.boe.es" target="_blank" rel="noopener">BOE ↗</a>.</p></section>
+<section><h2>Cómo elegir tu oposición</h2><ol><li><b>Mira tu titulación.</b> Te dice a qué grupo puedes presentarte.</li><li><b>Calcula tu tiempo.</b> Algunas se preparan en menos de un año; las de grupo A1 suelen llevar varios años.</li><li><b>Decide dónde quieres trabajar:</b> toda España, Asturias o un ayuntamiento.</li><li><b>Compara plazas.</b> Mira cuántas se convocan en la pestaña Convocatorias.</li><li><b>Elige algo que te guste.</b> Se estudia mejor lo que interesa.</li></ol></section>
+<section><h2>Dónde informarte de verdad</h2><p>Las únicas fuentes fiables son las oficiales:</p>
+<a class="lk" href="https://www.boe.es" target="_blank" rel="noopener">BOE (convocatorias del Estado) ↗</a><a class="lk" href="https://www.asturias.es/bopa" target="_blank" rel="noopener">BOPA (Asturias) ↗</a><a class="lk" href="https://administracion.gob.es/pagFront/empleoBecas/empleo/buscadorEmpleo.htm" target="_blank" rel="noopener">Buscador de empleo público ↗</a><a class="lk" href="https://sede.inap.gob.es/" target="_blank" rel="noopener">Sede del INAP ↗</a>
+<p class="pend">Desconfía de quien te prometa una plaza segura.</p></section>
+<section class="caja ok"><span class="verif">DATOS OFICIALES</span><h2>Cómo inscribirte y cuándo</h2><p>Esto es lo que dice la convocatoria estatal publicada el 22 de diciembre de 2025 (<a class="lk" href="https://boe.es/boe/dias/2025/12/22/pdfs/BOE-A-2025-26262.pdf" target="_blank" rel="noopener">Ver en el BOE ↗</a>). Otras convocatorias pueden variar.</p>
+<ol><li>Cuando se publica la convocatoria en el BOE, se abre el plazo: <b>20 días hábiles</b> desde el día siguiente.</li><li>La inscripción se hace por internet en el servicio de Inscripción en Pruebas Selectivas (<a class="lk" href="https://ips.redsara.es/IPSC/secure/buscarConvocatorias" target="_blank" rel="noopener">Ir al servicio ↗</a>).</li><li>Hay que pagar una tasa. Ejemplos de esa convocatoria: C2 11,66 €, C1 15,57 € y A2 23,33 €.</li><li>No pagan: personas con discapacidad del 33 % o más y demandantes de empleo que cumplan las condiciones. Las familias numerosas pagan la mitad, o nada si son de categoría especial.</li><li>Dudas técnicas: teléfono 060.</li></ol></section>
+<section class="caja ok"><span class="verif">DATOS OFICIALES</span><h2>Cómo suele ser el calendario</h2><ol><li>El Gobierno aprueba la Oferta de Empleo Público (OEP) del año, con el número de plazas. La de 2025 fue el Real Decreto 651/2025, de 15 de julio.</li><li>Después sale la convocatoria. La del Estado de ese año salió el 22 de diciembre de 2025.</li><li>Tras el plazo, en un mes como máximo se publica la lista provisional de admitidos y excluidos. Tienes 10 días hábiles para corregir errores.</li><li>Se anuncia el examen. El primer ejercicio de todos esos procesos se hace el mismo día y a la misma hora.</li><li>La convocatoria debe terminar en un plazo máximo de dos años.</li></ol>
+<p class="pend">No te digo fechas de la próxima convocatoria porque nadie puede asegurarlas. Mira si ya hay una OEP nueva en el <a class="lk" href="https://www.boe.es" target="_blank" rel="noopener">BOE ↗</a>.</p></section>
+<section><h2>Errores frecuentes</h2><ul><li>Apuntarte fuera de plazo.</li><li>No comprobar que tu titulación vale en la fecha que piden las bases.</li><li>Estudiar un temario antiguo.</li><li>Querer preparar muchas oposiciones a la vez.</li></ul></section>
+</div></section>
+
 <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-<div class="fichas" id="fichas"></div>
+<div id="sl"><h2>Elige un organismo</h2><p class="sub" style="color:var(--mut);margin:0 0 14px">Cada organismo agrupa las oposiciones relacionadas. Hay más de los cinco clásicos: aquí tienes ocho.</p><div class="grid2" id="sg"></div></div>
+<div id="sd" hidden></div>
 </section>
 </main>
-<footer>Plazas, fechas, temarios, requisitos y sueldos son orientativos: confirma siempre los datos en las bases de cada convocatoria publicada en el BOE o en el BOPA.</footer>
-</div>
-</div>
+<footer>Creado por <b>Félix Blanco González</b>. Los datos marcados como oficiales salen de la convocatoria enlazada; el resto es orientativo.</footer>
+</div></div>
 
 <script>
-var TIPOS=[
-{id:"Administrativo",g:"C1",dif:"Media",sueldo:"22.000–30.000 € brutos/año",desc:"Trabajo de gestión y tramitación en administraciones: expedientes, atención al ciudadano, registro y apoyo a los servicios. Se exige Bachillerato o FP de grado superior.",temas:["Constitución y organización del Estado","Procedimiento administrativo (Ley 39/2015)","Régimen jurídico del sector público","Empleo público y presupuestos","Ofimática"],prueba:"Test de temario, supuesto práctico y a veces prueba de ofimática."},
-{id:"Auxiliar administrativo",g:"C2",dif:"Baja-media",sueldo:"19.000–25.000 € brutos/año",desc:"Tareas administrativas básicas: archivo, registro, atención al público y mecanografía. Es la puerta de entrada más habitual. Se exige ESO.",temas:["Constitución española","Organización territorial y Principado de Asturias","Procedimiento administrativo básico","Atención al ciudadano","Informática de usuario"],prueba:"Test y ejercicio práctico de ofimática."},
-{id:"Gestión / Técnico",g:"A2",dif:"Alta",sueldo:"26.000–36.000 € brutos/año",desc:"Gestión administrativa de nivel medio: elaborar informes, coordinar equipos y tramitar procedimientos más complejos. Se exige titulación universitaria de grado o diplomatura.",temas:["Derecho constitucional y administrativo","Hacienda pública y presupuestos","Gestión de personal","Contratación pública","Unión Europea"],prueba:"Varios exámenes: test, desarrollo de temas y supuesto práctico."},
-{id:"Técnico superior",g:"A1",dif:"Muy alta",sueldo:"30.000–45.000 € brutos/año",desc:"Puestos de dirección técnica y asesoramiento: abogados del Estado, técnicos de administración general, inspectores. Exigen grado o licenciatura y varios años de preparación.",temas:["Derecho constitucional, administrativo y financiero","Economía y hacienda","Derecho de la Unión Europea","Temario específico de la especialidad"],prueba:"Entre tres y cinco exámenes, orales y escritos."},
-{id:"Policía local",g:"C1",dif:"Media-alta",sueldo:"24.000–32.000 € brutos/año",desc:"Seguridad ciudadana, tráfico y policía administrativa en un ayuntamiento. Incluye pruebas físicas y reconocimiento médico, además del temario.",temas:["Constitución y derechos fundamentales","Seguridad vial y tráfico","Policía administrativa y local","Derecho penal básico","Ordenanzas municipales"],prueba:"Pruebas físicas, test, psicotécnico y supuesto práctico."},
-{id:"Policía Nacional / Guardia Civil",g:"C1",dif:"Alta",sueldo:"25.000–34.000 € brutos/año",desc:"Cuerpos estatales de seguridad. La selección incluye una prueba física exigente, entrevista y un temario jurídico amplio.",temas:["Derecho constitucional y penal","Derechos humanos","Seguridad ciudadana","Materias socio-culturales y técnico-científicas"],prueba:"Test, pruebas físicas, psicotécnicos, entrevista y reconocimiento médico."},
-{id:"Educación",g:"A1/A2",dif:"Alta",sueldo:"28.000–42.000 € brutos/año",desc:"Maestros de Infantil y Primaria y profesores de Secundaria, FP y Escuelas de Idiomas. Se convocan por especialidad y en general cada dos años, con baremo de méritos.",temas:["Temas de la especialidad","Programación didáctica","Unidad didáctica","Legislación educativa"],prueba:"Examen de temas, defensa de programación y unidad didáctica, más baremo de méritos."},
-{id:"Sanidad",g:"A1/A2/C1/C2",dif:"Media-alta",sueldo:"20.000–50.000 € brutos/año según categoría",desc:"Plazas del servicio de salud (SESPA en Asturias): enfermería, técnicos, celadores, administrativos y facultativos. Se valoran mucho la experiencia y la formación.",temas:["Estatuto marco del personal sanitario","Ley de Salud y organización del SESPA","Temario específico de la categoría"],prueba:"Examen tipo test y fase de méritos."},
-{id:"Justicia",g:"A2/C1/C2",dif:"Media-alta",sueldo:"21.000–33.000 € brutos/año",desc:"Cuerpos de Gestión, Tramitación y Auxilio Judicial en juzgados y tribunales. Convocatoria estatal con temario muy extenso.",temas:["Organización del Estado y del Poder Judicial","Derecho procesal civil y penal","Actos de comunicación y auxilio judicial","Ofimática"],prueba:"Test, supuesto práctico y examen de ofimática."},
-{id:"Bomberos",g:"C1/C2",dif:"Alta",sueldo:"23.000–31.000 € brutos/año",desc:"Servicios de extinción de incendios y emergencias. Pruebas físicas muy duras y conocimientos técnicos.",temas:["Legislación de emergencias","Construcción y prevención de incendios","Mecánica y materiales peligrosos","Callejero y geografía local"],prueba:"Pruebas físicas, test, supuesto práctico y reconocimiento médico."},
-{id:"Subalterno / Operario",g:"E",dif:"Baja",sueldo:"17.000–21.000 € brutos/año",desc:"Ordenanzas, conserjes y operarios de servicios. No exige titulación académica. Suelen tener muchos aspirantes por plaza.",temas:["Constitución y organización básica","Funciones del puesto","Atención al público","Prevención de riesgos laborales"],prueba:"Test breve y a veces prueba práctica."}];
-
-var EX={
-"Administrativo":{tit:"Bachillerato o FP de grado medio",pl:"Desde decenas (Asturias) hasta más de mil (Estado) por convocatoria",ex:"Estatal: examen habitual en otoño-invierno. Asturias: variable según el año",pr:"Se espera cada año o cada dos; confirmar en la OEP",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","16 años cumplidos y no superar la edad de jubilación","Bachillerato o Técnico (FP grado medio) en la fecha que fijen las bases","No estar separado del servicio ni inhabilitado","Capacidad funcional para el puesto"],n:"unos 40–50 temas",bl:[["Organización del Estado","Constitución, Cortes, Gobierno y Poder Judicial"],["Administración pública","Organización, órganos y función pública"],["Procedimiento administrativo","Cómo se tramitan expedientes, recursos y plazos"],["Gestión y ofimática","Archivo, registro, atención al público, Word y Excel"]]},
-"Auxiliar administrativo":{tit:"ESO (Graduado Escolar)",pl:"Entre decenas y cientos por convocatoria",ex:"Estatal: suele examinarse en verano-otoño. Asturias: variable",pr:"Es de las más frecuentes; confirmar en la OEP",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","16 años cumplidos y no superar la edad de jubilación","Graduado en ESO o equivalente","No estar separado del servicio ni inhabilitado","Capacidad funcional para el puesto"],n:"unos 15–30 temas",bl:[["Constitución y organización","Derechos, instituciones y territorio"],["Procedimiento administrativo","Lo básico de la Ley 39/2015"],["Atención al ciudadano","Registro, información y trato"],["Informática","Word, Excel e internet"]]},
-"Gestión / Técnico":{tit:"Grado o diplomatura",pl:"Entre decenas y varios cientos por convocatoria",ex:"Estatal: varios ejercicios repartidos en meses",pr:"Aprox. cada año o cada dos; confirmar en la OEP",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","16 años cumplidos y no superar la edad de jubilación","Grado, diplomatura o equivalente","No estar separado del servicio ni inhabilitado","Capacidad funcional para el puesto"],n:"unos 50–70 temas",bl:[["Derecho público","Constitución, Derecho administrativo y UE"],["Hacienda y presupuestos","Gasto, ingresos y contabilidad pública"],["Personal y contratación","Empleo público y contratos del sector público"],["Gestión","Organización y administración electrónica"]]},
-"Técnico superior":{tit:"Grado, licenciatura o ingeniería",pl:"Pocas plazas (suelen ser decenas)",ex:"Varios ejercicios, orales y escritos, a lo largo de meses",pr:"Menos frecuentes; confirmar en la OEP",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","16 años cumplidos y no superar la edad de jubilación","Grado, licenciatura o ingeniería exigida en las bases","No estar separado del servicio ni inhabilitado","Capacidad funcional para el puesto"],n:"unos 80–150 temas",bl:[["Derecho constitucional y administrativo","Base jurídica de toda la Administración"],["Derecho financiero y economía","Presupuestos, tributos y política económica"],["Unión Europea","Instituciones y derecho comunitario"],["Parte específica","Depende de la especialidad convocada"]]},
-"Policía local":{tit:"Bachillerato o Técnico",pl:"Pocas plazas por ayuntamiento (de 1 a 20)",ex:"Cada ayuntamiento fija sus fechas; las pruebas físicas suelen ir primero",pr:"Depende del ayuntamiento; consulta su OEP",req:["Nacionalidad española","18 años cumplidos y no superar la edad máxima que fijen las bases","Bachillerato o Técnico","Carné de conducir B (y a veces A2)","Superar el reconocimiento médico y no tener antecedentes penales"],n:"unos 30–60 temas",bl:[["Derecho","Constitución, derechos y Derecho penal básico"],["Policía local","Funciones, ordenanzas y policía administrativa"],["Tráfico","Seguridad vial y normas de circulación"],["Callejero","Conocimiento del municipio"]]},
-"Policía Nacional / Guardia Civil":{tit:"Bachillerato o Técnico",pl:"Cientos a más de dos mil por convocatoria",ex:"Convocatoria en primavera; pruebas entre verano y otoño",pr:"Se convoca cada año; confirmar en la OEP",req:["Nacionalidad española","18 años cumplidos y no superar la edad máxima que fijen las bases","Bachillerato o Técnico","Carné de conducir B","Superar pruebas físicas, médicas y psicotécnicas, sin antecedentes penales"],n:"unos 40–60 temas",bl:[["Ciencias jurídicas","Constitución, Derecho penal y derechos humanos"],["Materias sociales","Sociología, ética y comunicación"],["Materias técnico-científicas","Informática, tecnología y seguridad"]]},
-"Educación":{tit:"Grado y máster del profesorado en Secundaria; grado en Magisterio en Primaria",pl:"Varía mucho por especialidad (de 5 a más de 200)",ex:"Convocatoria en primavera; exámenes en junio-julio",pr:"Cada año o cada dos, según la especialidad",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","18 años cumplidos y no superar la edad de jubilación","Titulación y formación pedagógica exigidas para la especialidad","Acreditar idioma si lo piden las bases","No estar separado del servicio ni inhabilitado"],n:"entre 25 y 70 temas según la especialidad",bl:[["Temario de la especialidad","Los contenidos que enseñarás"],["Programación didáctica","Plan de un curso completo"],["Unidad didáctica","Diseño y defensa de una clase"]]},
-"Sanidad":{tit:"Según categoría: desde ESO hasta grado universitario",pl:"Cientos en las grandes convocatorias; por categoría",ex:"Un examen tipo test más baremo de méritos; fechas variables",pr:"Depende de la OEP del servicio de salud",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","18 años cumplidos y no superar la edad de jubilación","Titulación de la categoría (ESO, FP o grado)","No estar separado del servicio ni inhabilitado","Colegiación si lo exige la profesión"],n:"unos 30–70 temas",bl:[["Parte general","Normativa sanitaria y organización del sistema de salud"],["Parte específica","Contenidos de la categoría"]]},
-"Justicia":{tit:"Gestión: grado; Tramitación: Bachillerato; Auxilio: ESO",pl:"Cientos por convocatoria y cuerpo",ex:"Convocatoria en primavera-verano; examen en otoño",pr:"Casi cada año; confirmar en la OEP",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","18 años cumplidos y no superar la edad de jubilación","Titulación del cuerpo al que optas","No estar separado del servicio ni inhabilitado","Capacidad funcional para el puesto"],n:"aprox. 26 (Auxilio), 37 (Tramitación) y 68 (Gestión)",bl:[["Organización judicial","Poder Judicial, juzgados y tribunales"],["Procedimientos","Civil, penal, laboral y contencioso"],["Auxilio y comunicación","Notificaciones y embargos"],["Ofimática","Word y tratamiento de textos"]]},
-"Bomberos":{tit:"Bachillerato o Técnico, o ESO según la plaza",pl:"Pocas plazas por ayuntamiento o consorcio",ex:"Pruebas físicas primero, después teoría",pr:"Depende del ayuntamiento",req:["Nacionalidad española","18 años cumplidos y no superar la edad máxima que fijen las bases","Titulación exigida en las bases","Carné de conducir (C o BTP en algunas plazas)","Superar pruebas físicas y reconocimiento médico"],n:"unos 30–50 temas",bl:[["Legislación","Emergencias y protección civil"],["Técnica","Incendios, materiales peligrosos y construcción"],["Callejero","Conocimiento de la zona"]]},
-"Subalterno / Operario":{tit:"Sin titulación específica, o ESO",pl:"Pocas plazas, mucha competencia",ex:"Examen sencillo, a veces con prueba práctica",pr:"Variable según el organismo",req:["Nacionalidad española (o de la UE en los casos que prevé la ley)","16 años cumplidos y no superar la edad de jubilación","Certificado de escolaridad o equivalente","No estar separado del servicio ni inhabilitado","Capacidad funcional para el puesto"],n:"unos 10–20 temas",bl:[["Constitución","Nociones básicas"],["Funciones del puesto","Tareas de ordenanza u operario"],["Seguridad laboral","Prevención de riesgos"]]}};
-function extra(id){var e=EX[id];if(!e)return"";
-return'<div class="datos"><div class="dato"><b>Titulación</b>'+esc(e.tit)+'</div><div class="dato"><b>Plazas habituales</b>'+esc(e.pl)+'</div><div class="dato"><b>Cuándo suelen ser los exámenes</b>'+esc(e.ex)+'</div><div class="dato"><b>Próxima convocatoria prevista</b>'+esc(e.pr)+'</div></div>'+
-'<div><h4>Requisitos habituales</h4><ul>'+e.req.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
-'<div><h4>Temario: '+esc(e.n)+'</h4><ul>'+e.bl.map(function(b){return'<li><b>'+esc(b[0])+'.</b> <span class="bl">'+esc(b[1])+'</span></li>'}).join("")+'</ul></div>'}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(s){return new Date(s+"T00:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}
+function L(u,t){return'<a class="lk" href="'+u+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
 var HOY=new Date();
+var BOEAUX="https://boe.es/boe/dias/2025/12/22/pdfs/BOE-A-2025-26262.pdf";
+var AUX1=["La Constitución de 1978: características, derechos y deberes","Tribunal Constitucional, reforma de la Constitución y la Corona","Las Cortes Generales y el Defensor del Pueblo","El Poder Judicial y la organización de los tribunales","El Gobierno y la Administración","El Gobierno Abierto y la Agenda 2030","Ley de transparencia y buen gobierno","La Administración General del Estado: órganos centrales y territoriales","Organización territorial: Comunidades Autónomas y Administración local","La Unión Europea y sus instituciones","Procedimiento administrativo común y recursos","Protección de datos personales","El personal funcionario: clases, selección y situaciones","Derechos, deberes, carrera, retribuciones y disciplina","El Presupuesto del Estado","Igualdad, violencia de género, LGTBI, discapacidad y dependencia"];
+var AUX2=["Atención al público","Información administrativa: quejas y peticiones","Documento, registro y archivo","Administración electrónica y Punto de Acceso General","Informática básica","Windows 11","Explorador de archivos","Word 365","Excel 365","Access 365","Correo electrónico (Outlook 365)","Internet y navegadores"];
+var ADM1=["La Constitución: estructura, derechos, Tribunal Constitucional y Defensor del Pueblo","La Jefatura del Estado y la Corona","Las Cortes Generales","El Poder Judicial","El Gobierno y la Administración","El Gobierno Abierto y la Agenda 2030","Ley de transparencia y buen gobierno","La Administración General del Estado","Organización territorial: Comunidades Autónomas y Estatutos","La Administración local"];
+var S=[
+{id:"adm",ic:"▤",n:"Administración general",d:"Trabajo de oficina y gestión en ministerios, en el Principado y en los ayuntamientos.",com:"Son las oposiciones más numerosas. Suelen tener un examen tipo test y, en los grupos altos, desarrollo de temas y supuesto práctico.",web:[["Empleo público estatal","https://administracion.gob.es/pagFront/empleoBecas/empleo/buscadorEmpleo.htm"],["Principado de Asturias","https://www.asturias.es"]],ops:[
+{n:"Auxiliar administrativo",g:"C2",tit:"ESO",dif:"Baja-media",q:"auxiliar",que:"Tareas básicas de oficina: registro, archivo, atención al público y ordenador. Es la puerta de entrada más habitual.",det:{src:BOEAUX,datos:[["Plazas (turno libre)","1.700, de ellas 156 para personas con discapacidad"],["Previsión en Asturias","17 plazas (orientativa)"],["Examen","Un ejercicio de 90 minutos: 60 preguntas (30 de temario y 30 psicotécnicas) y 50 de informática"],["Tasa","11,66 €"]],temas:[["Bloque I. Organización pública",AUX1],["Bloque II. Actividad administrativa y ofimática",AUX2]]}},
+{n:"Administrativo",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Media",q:"administrativo",que:"Tramita expedientes y apoya a los jefes de servicio. Tiene más responsabilidad que un auxiliar.",det:{src:BOEAUX,datos:[["Plazas (turno libre)","2.512, de ellas 230 para personas con discapacidad"],["Previsión en Asturias","30 plazas (orientativa)"],["Examen","Un ejercicio de 100 minutos: 70 preguntas (40 de temario y 30 de ofimática) y un supuesto práctico de 20 preguntas"],["Tasa","15,57 €"]],temas:[["Bloque I. Organización del Estado y de la Administración (temas 1 a 10)",ADM1]],nota:"El temario sigue con más bloques hasta el VI. Están en el BOE, aquí solo muestro lo que he podido comprobar."}},
+{n:"Gestión de la Administración",g:"A2",tit:"Grado o diplomatura",dif:"Alta",q:"gestión",que:"Gestiona procedimientos y coordina equipos. Es el puesto intermedio entre administrativos y técnicos.",det:{src:BOEAUX,datos:[["Plazas (turno libre)","1.356, de ellas 266 para personas con discapacidad"],["Previsión en Asturias","15 plazas (orientativa)"],["Después del examen","Curso selectivo del INAP de unas dos semanas, con nota de apto o no apto"],["Tasa","23,33 €"]],temas:[]}},
+{n:"Informática del Estado",g:"C1 y A2",tit:"Bachillerato o FP medio (C1); grado o diplomatura (A2)",dif:"Media-alta",q:"informática",que:"Puestos de sistemas e informática en la Administración del Estado.",det:{src:BOEAUX,datos:[["Plazas (turno libre)","1.030 de Técnico Auxiliar (C1) y 680 de Gestión de Sistemas (A2)"]],temas:[]}},
+{n:"Técnico de Administración General",g:"A1",tit:"Grado o licenciatura",dif:"Muy alta",q:"técnico",que:"Asesora y dirige a nivel técnico, sobre todo en ayuntamientos, diputaciones y comunidades."},
+{n:"Subalterno / ordenanza",g:"E",tit:"Sin titulación específica",dif:"Baja",q:"ordenanza",que:"Conserjería, reparto de correo y atención básica en edificios públicos."}]},
+{id:"seg",ic:"◎",n:"Seguridad y emergencias",d:"Cuerpos que protegen a las personas: policías, guardia civil, prisiones y bomberos.",com:"Además del examen de temas, casi siempre hay pruebas físicas, reconocimiento médico y psicotécnico. Se exige ser mayor de edad.",web:[["Guardia Civil","https://www.guardiacivil.es"],["Policía Nacional","https://www.policia.es"],["Instituciones Penitenciarias","https://www.institucionpenitenciaria.es"]],ops:[
+{n:"Guardia Civil",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Alta",q:"guardia civil",que:"Cuerpo de seguridad de carácter militar. Trabaja en zonas rurales, carreteras, costas y fronteras."},
+{n:"Policía Nacional",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Alta",q:"policía nacional",que:"Seguridad en grandes ciudades, investigación, documentación y extranjería."},
+{n:"Policía Local",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Media-alta",q:"policía local",que:"Policía de cada ayuntamiento: tráfico, ordenanzas y seguridad en el municipio. Cada ayuntamiento convoca sus plazas."},
+{n:"Ayudante de Instituciones Penitenciarias",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Media-alta",q:"penitenciarias",que:"Vigila y atiende a las personas internas en las prisiones."},
+{n:"Bomberos",g:"C1/C2",tit:"Según la plaza",dif:"Alta",q:"bombero",que:"Incendios, rescates y emergencias. Las pruebas físicas pesan mucho."}]},
+{id:"def",ic:"✦",n:"Defensa",d:"Carrera militar en el Ejército de Tierra, la Armada y el Ejército del Aire.",com:"El acceso es por concurso-oposición. Hay tres vías según el nivel: tropa y marinería, suboficiales y oficiales.",web:[["Reclutamiento de Defensa","https://reclutamiento.defensa.gob.es"]],ops:[
+{n:"Tropa y marinería",g:"—",tit:"Según la convocatoria",dif:"Media",q:"tropa",que:"Primer escalón de la carrera militar, con contrato y opción de estabilizarse."},
+{n:"Suboficiales",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Alta",q:"suboficiales",que:"Mandos intermedios. Se accede con formación en una academia militar."},
+{n:"Oficiales",g:"A1",tit:"Bachillerato con nota alta de acceso",dif:"Muy alta",q:"oficiales",que:"Mandos y dirección. La formación dura varios años en academia."}]},
+{id:"jus",ic:"⚖",n:"Justicia",d:"Trabajo en juzgados y tribunales, desde la tramitación hasta ser juez o fiscal.",com:"Son oposiciones estatales con temario largo, centrado en Derecho procesal.",web:[["Ministerio de Justicia","https://www.mjusticia.gob.es"]],ops:[
+{n:"Auxilio Judicial",g:"C2",tit:"ESO",dif:"Media",q:"auxilio",que:"Hace notificaciones y embargos, y ayuda a mantener el orden en las salas."},
+{n:"Tramitación Procesal y Administrativa",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Media-alta",q:"tramitación",que:"Prepara y tramita los procedimientos de cada juzgado."},
+{n:"Gestión Procesal y Administrativa",g:"A2",tit:"Grado o diplomatura",dif:"Alta",q:"gestión procesal",que:"Dirige la tramitación y apoya al letrado del juzgado."},
+{n:"Letrado de la Administración de Justicia",g:"A1",tit:"Grado en Derecho",dif:"Muy alta",q:"letrado",que:"Da fe pública en el juzgado y dirige la oficina judicial."},
+{n:"Judicatura y Fiscalía",g:"A1",tit:"Grado en Derecho",dif:"Muy alta",q:"judicatura",que:"Jueces y fiscales. Son de las oposiciones más largas y exigentes."},
+{n:"Médico forense",g:"A1",tit:"Grado en Medicina",dif:"Muy alta",q:"forense",que:"Apoya a la justicia con informes médicos y autopsias."}]},
+{id:"edu",ic:"✎",n:"Educación",d:"Docentes de colegios, institutos y centros de formación.",com:"En Asturias convoca la Consejería de Educación. Se convoca por especialidad y suele haber un baremo de méritos además del examen.",web:[["Educastur (Asturias)","https://www.educastur.es"]],ops:[
+{n:"Maestro (Infantil y Primaria)",g:"A2",tit:"Grado en Magisterio",dif:"Alta",q:"maestros",que:"Da clase en colegios, a niños de 3 a 12 años."},
+{n:"Profesor de Educación Secundaria",g:"A1",tit:"Grado y máster del profesorado",dif:"Alta",q:"secundaria",que:"Da una materia concreta en institutos."},
+{n:"Profesor técnico de FP",g:"A2",tit:"Según la especialidad",dif:"Alta",q:"formación profesional",que:"Enseña la parte práctica de ciclos de Formación Profesional."},
+{n:"Escuelas Oficiales de Idiomas",g:"A1",tit:"Grado y acreditación del idioma",dif:"Alta",q:"idiomas",que:"Profesorado de idiomas para adultos."},
+{n:"Inspector de Educación",g:"A1",tit:"Grado y años de experiencia docente",dif:"Muy alta",q:"inspector",que:"Supervisa colegios e institutos."}]},
+{id:"san",ic:"✚",n:"Sanidad",d:"Hospitales y centros de salud. En Asturias convoca el SESPA.",com:"Se suele hacer un examen tipo test más una fase de méritos donde pesan la experiencia y los cursos.",web:[["Astursalud (SESPA)","https://www.astursalud.es"]],ops:[
+{n:"Enfermería",g:"A2",tit:"Grado en Enfermería",dif:"Media-alta",q:"enfermería",que:"Cuidado directo de pacientes en hospitales y centros de salud."},
+{n:"Médico (familia y especialistas)",g:"A1",tit:"Grado en Medicina y especialidad",dif:"Alta",q:"médico",que:"Atención médica. Para especialistas hace falta la plaza de residente."},
+{n:"Técnico en Cuidados Auxiliares de Enfermería",g:"C1/C2",tit:"FP de grado medio",dif:"Media",q:"auxiliar de enfermería",que:"Ayuda a enfermería en los cuidados básicos."},
+{n:"Fisioterapeuta",g:"A2",tit:"Grado en Fisioterapia",dif:"Media-alta",q:"fisioterapeuta",que:"Rehabilitación de pacientes."},
+{n:"Técnico sanitario (laboratorio, radiología…)",g:"C1",tit:"FP de grado superior",dif:"Media",q:"técnico",que:"Pruebas diagnósticas y apoyo en laboratorios y radiología."},
+{n:"Celador",g:"E",tit:"Sin titulación específica",dif:"Baja",q:"celador",que:"Traslada pacientes y material dentro del hospital."}]},
+{id:"hac",ic:"€",n:"Hacienda y Seguridad Social",d:"Impuestos, inspección y trabajo.",com:"Son oposiciones estatales de nivel alto, con muchos temas de Derecho y economía.",web:[["Agencia Tributaria","https://www.agenciatributaria.es"],["Seguridad Social","https://www.seg-social.es"]],ops:[
+{n:"Agente de la Hacienda Pública",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Media-alta",q:"agente de hacienda",que:"Apoyo a la inspección y recaudación de la Agencia Tributaria."},
+{n:"Técnico de Hacienda",g:"A2",tit:"Grado o diplomatura",dif:"Alta",q:"técnico de hacienda",que:"Gestión de impuestos y atención a contribuyentes."},
+{n:"Inspector de Hacienda del Estado",g:"A1",tit:"Grado",dif:"Muy alta",q:"inspector de hacienda",que:"Inspecciona el cumplimiento de impuestos."},
+{n:"Subinspector de Empleo y Seguridad Social",g:"A2",tit:"Grado o diplomatura",dif:"Alta",q:"subinspector",que:"Vigila el cumplimiento de la normativa laboral."},
+{n:"Inspector de Trabajo y Seguridad Social",g:"A1",tit:"Grado",dif:"Muy alta",q:"inspector de trabajo",que:"Inspecciona condiciones de trabajo y cotizaciones."}]},
+{id:"otr",ic:"❖",n:"Otros cuerpos",d:"Medio ambiente, cultura, ingeniería y servicios sociales.",com:"Son oposiciones más específicas, con temario técnico de cada materia.",web:[["Principado de Asturias","https://www.asturias.es"]],ops:[
+{n:"Agente medioambiental / forestal",g:"C1",tit:"Bachillerato o FP de grado medio",dif:"Media-alta",q:"medioambiental",que:"Vigila y protege montes, ríos y espacios naturales."},
+{n:"Archivos, bibliotecas y museos",g:"A1/A2",tit:"Grado",dif:"Alta",q:"bibliotecas",que:"Gestiona colecciones, archivos y fondos culturales."},
+{n:"Ingeniería y arquitectura",g:"A1/A2",tit:"Ingeniería o arquitectura",dif:"Alta",q:"ingeniero",que:"Proyectos y obras públicas."},
+{n:"Trabajo social y educación social",g:"A2",tit:"Grado",dif:"Media-alta",q:"trabajador social",que:"Atención a familias y personas en servicios sociales."}]}];
 var EJEMPLO=[
 ["Auxiliar Administrativo, turno libre","Principado de Asturias","Asturias","Auxiliar administrativo","C2",25,"2026-11-20","2027-01-15","BOPA"],
 ["Administrativo/a, promoción interna","Ayuntamiento de Gijón","Asturias","Administrativo","C1",12,"2026-12-10","2027-01-25","BOPA"],
@@ -180,57 +247,41 @@ var EJEMPLO=[
 ["Auxilio Judicial","Ministerio de Justicia","España","Justicia","C2",450,"2021-10-14","2021-11-12","BOE"]
 ].map(function(r){return{t:r[0],o:r[1],a:r[2],tipo:r[3],g:r[4],p:r[5],pub:r[6],fin:r[7],bol:r[8]}});
 var D=[];
-function prepara(l){l.forEach(function(c){c.y=+c.pub.slice(0,4)});return l}
-
-function $(i){return document.getElementById(i)}
-function fmt(s){var d=new Date(s+"T00:00:00");return d.toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-
-function opts(el,first,vals){el.innerHTML='<option value="">'+first+'</option>'+vals.map(function(v){return'<option>'+esc(v)+'</option>'}).join("")}
-opts($("ft"),"Todos",TIPOS.map(function(t){return t.id}).concat(["Otras"]));
-function anios(){var ys=[];D.forEach(function(c){if(ys.indexOf(c.y)<0)ys.push(c.y)});ys.sort(function(a,b){return b-a});opts($("fy"),"Todos",ys)}
-
+var TMAP={"Administrativo":"adm","Auxiliar administrativo":"adm","Gestión / Técnico":"adm","Técnico superior":"adm","Subalterno / Operario":"adm","Policía local":"seg","Policía Nacional / Guardia Civil":"seg","Bomberos":"seg","Justicia":"jus","Educación":"edu","Sanidad":"san"};
+function prepara(l){l.forEach(function(c){c.y=+c.pub.slice(0,4);c.s=TMAP[c.tipo]||"otr"});return l}
+$("ft").innerHTML='<option value="">Todos</option>'+S.map(function(s){return'<option value="'+s.id+'">'+esc(s.n)+'</option>'}).join("");
+function anios(){var ys=[];D.forEach(function(c){if(ys.indexOf(c.y)<0)ys.push(c.y)});ys.sort(function(a,b){return b-a});$("fy").innerHTML='<option value="">Todos</option>'+ys.map(function(y){return"<option>"+y+"</option>"}).join("")}
 var LIM=50;
 function pinta(keep){if(!keep)LIM=50;
 var q=$("fq").value.trim().toLowerCase(),a=$("fa").value,t=$("ft").value,y=$("fy").value,g=$("fg").value,e=$("fe").value;
-var r=D.filter(function(c){
-var ab=new Date(c.fin+"T23:59:59")>=HOY;
-return(!q||(c.t+" "+c.o+" "+c.tipo).toLowerCase().indexOf(q)>=0)&&(!a||c.a===a)&&(!t||c.tipo===t)&&(!y||c.y==y)&&(!g||c.g===g)&&(!e||(e==="ab")===ab)
-}).sort(function(x,z){return z.pub.localeCompare(x.pub)});
+var r=D.filter(function(c){var ab=new Date(c.fin+"T23:59:59")>=HOY;
+return(!q||(c.t+" "+c.o+" "+c.tipo).toLowerCase().indexOf(q)>=0)&&(!a||c.a===a)&&(!t||c.s===t)&&(!y||c.y==y)&&(!g||c.g===g)&&(!e||(e==="ab")===ab)}).sort(function(x,z){return z.pub.localeCompare(x.pub)});
 $("cuenta").textContent=r.length+(r.length===1?" convocatoria":" convocatorias")+($("cuenta").dataset.act?" · actualizado el "+$("cuenta").dataset.act:"");
-$("lista").innerHTML=r.length?r.slice(0,LIM).map(function(c){
-var ab=new Date(c.fin+"T23:59:59")>=HOY;
-var url=c.url||(c.bol==="BOE"?"https://www.boe.es":"https://sede.asturias.es/bopa");
-return'<article class="conv"><div class="fila"><h3>'+esc(c.t)+'</h3><span class="tag'+(ab?" ab":"")+'">'+(ab?"Plazo abierto":"Plazo cerrado")+'</span></div>'+
-'<div class="meta"><span>'+esc(c.o)+'</span><span>'+esc(c.a)+'</span><span>'+(c.g?'Grupo '+c.g:'Grupo: ver bases')+'</span><span>'+(c.p?c.p+' plazas':'Plazas: ver bases')+'</span></div>'+
-'<div class="meta"><span>Publicada: '+fmt(c.pub)+'</span><span>'+(c.fin_est?'Plazo aprox. hasta: ':'Plazo hasta: ')+fmt(c.fin)+'</span><span>'+c.bol+'</span></div>'+
-'<div class="meta"><a href="'+url+'" target="_blank" rel="noopener">Ver en el '+c.bol+'</a><a href="#" data-ficha="'+esc(c.tipo)+'">Qué es esta oposición</a></div></article>'}).join("")+(r.length>LIM?'<button class="btn" data-mas="1">Mostrar más ('+(r.length-LIM)+' restantes)</button>':""):
-'<div class="vacio">No hay convocatorias con estos filtros. Prueba a quitar alguno o a elegir otro año.</div>'}
-
+$("lista").innerHTML=r.length?r.slice(0,LIM).map(function(c){var ab=new Date(c.fin+"T23:59:59")>=HOY;var url=c.url||(c.bol==="BOE"?"https://www.boe.es":"https://www.asturias.es/bopa");
+return'<article class="conv"><div class="fila"><h3>'+esc(c.t)+'</h3><span class="tag'+(ab?" ab":"")+'">'+(ab?"Plazo abierto":"Plazo cerrado")+'</span></div><div class="meta"><span>'+esc(c.o)+'</span><span>'+esc(c.a)+'</span><span>'+(c.g?"Grupo "+c.g:"Grupo: ver bases")+'</span><span>'+(c.p?c.p+" plazas":"Plazas: ver bases")+'</span></div><div class="meta"><span>Publicada: '+fmt(c.pub)+'</span><span>'+(c.fin_est?"Plazo aprox. hasta: ":"Plazo hasta: ")+fmt(c.fin)+'</span><span>'+c.bol+'</span></div><div class="meta"><a href="'+url+'" target="_blank" rel="noopener">Ver el texto oficial en el '+c.bol+' ↗</a></div></article>'}).join("")+(r.length>LIM?'<button class="btn" data-mas="1">Mostrar más ('+(r.length-LIM)+' restantes)</button>':""):'<div class="vacio">No hay convocatorias con estos filtros. Prueba a quitar alguno.</div>'}
 ["fq","fa","ft","fy","fg","fe"].forEach(function(i){$(i).addEventListener("input",function(){pinta()})});
 
-$("fichas").innerHTML=TIPOS.map(function(t){
-return'<details id="f-'+esc(t.id)+'"><summary><span>'+esc(t.id)+'</span><span class="tag">Grupo '+t.g+'</span></summary><div class="cuerpo"><p>'+esc(t.desc)+'</p>'+
-'<div class="datos"><div class="dato"><b>Dificultad</b>'+t.dif+'</div><div class="dato"><b>Sueldo orientativo</b>'+t.sueldo+'</div><div class="dato"><b>Pruebas habituales</b>'+esc(t.prueba)+'</div></div>'+
-extra(t.id)+
-'<button class="btn" data-ver="'+esc(t.id)+'">Ver convocatorias de este tipo</button></div></details>'}).join("");
-
-function tab(n){
-[0,1,2].forEach(function(i){$("t"+i).setAttribute("aria-selected",i===n);$("p"+i).hidden=i!==n});window.scrollTo(0,0)}
+$("sg").innerHTML=S.map(function(s){return'<button class="sec" data-sec="'+s.id+'"><i aria-hidden="true">'+s.ic+'</i><span><b>'+esc(s.n)+'</b><small>'+esc(s.d)+'</small></span></button>'}).join("");
+function opHTML(o,sid){var d=o.det,h='<details><summary><span>'+esc(o.n)+'</span><span class="tag">Grupo '+esc(o.g)+'</span></summary><div class="cuerpo"><p>'+esc(o.que)+'</p><div class="datos"><div class="dato"><b>Titulación</b>'+esc(o.tit)+'</div><div class="dato"><b>Dificultad (orientativa)</b>'+esc(o.dif)+'</div></div>';
+if(d){h+='<div class="caja ok"><span class="verif">DATOS OFICIALES</span><div class="datos">'+d.datos.map(function(x){return'<div class="dato"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join("")+'</div><p style="margin-top:10px">'+L(d.src,"Convocatoria oficial (BOE, 22-12-2025)")+'</p></div>';
+d.temas.forEach(function(b){h+='<div><h4>'+esc(b[0])+'</h4><ol>'+b[1].map(function(t){return'<li>'+esc(t)+'</li>'}).join("")+'</ol></div>'});if(d.nota)h+='<p class="pend">'+esc(d.nota)+'</p>'}
+else h+='<p class="pend">Plazas, examen y temario: aún no tengo comprobados estos datos, así que no los pongo. Míralos en las bases de la última convocatoria.</p>';
+return h+'<button class="btn" data-ver="'+esc(o.q)+'">Ver convocatorias</button></div></details>'}
+function verSector(id){var s=S.filter(function(x){return x.id===id})[0];$("sl").hidden=true;$("sd").hidden=false;
+$("sd").innerHTML='<button class="volver" data-back="1">← Todos los organismos</button><h2>'+esc(s.n)+'</h2><p>'+esc(s.d)+'</p><div class="caja"><b>Lo que tienen en común.</b> '+esc(s.com)+'<p>'+s.web.map(function(w){return L(w[1],w[0])}).join("")+'</p></div><div class="caja ok"><span class="verif">DATOS OFICIALES</span><b>Requisitos generales.</b> Casi todas piden nacionalidad española (o de la UE en algunos casos), tener 16 años y no pasar de la edad de jubilación, capacidad para el puesto, no haber sido separado del servicio público y la titulación del grupo. En seguridad y defensa se exige ser mayor de edad.<p>'+L(BOEAUX,"Requisitos en la convocatoria estatal")+L("https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719","Ley del empleo público")+'</p></div><div class="fichas">'+s.ops.map(function(o){return opHTML(o,id)}).join("")+'</div>';window.scrollTo(0,0)}
+function tab(n){[0,1,2].forEach(function(i){$("t"+i).setAttribute("aria-selected",i===n);$("p"+i).hidden=i!==n});window.scrollTo(0,0)}
+$("t0").onclick=function(){tab(0)};$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2);$("sl").hidden=false;$("sd").hidden=true};
 $("fecha").textContent=new Date().toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"long"});
-document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-q]");if(!b)return;var q=b.dataset.q;
-if(q==="ast")$("fa").value="Asturias";if(q==="esp")$("fa").value="España";if(q==="his"){$("fy").focus()}
-pinta();$("filtros").scrollIntoView({behavior:"smooth"})});
-$("t0").onclick=function(){tab(0)};$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
-
-document.addEventListener("click",function(ev){
-var v=ev.target.getAttribute("data-ver"),f=ev.target.getAttribute("data-ficha");
-if(ev.target.getAttribute("data-mas")){LIM+=50;pinta(true)}
-if(v){$("ft").value=v;tab(1);pinta()}
-if(f){ev.preventDefault();tab(2);var d=document.getElementById("f-"+f);if(d){d.open=true;d.scrollIntoView()}}});
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("button");if(!t)return;
+if(t.dataset.sec)verSector(t.dataset.sec);
+if(t.dataset.back){$("sl").hidden=false;$("sd").hidden=true}
+if(t.dataset.mas){LIM+=50;pinta(true)}
+if(t.dataset.ver){$("fq").value=t.dataset.ver;$("ft").value="";tab(1);pinta()}
+if(t.dataset.q){var q=t.dataset.q;if(q==="ast")$("fa").value="Asturias";if(q==="esp")$("fa").value="España";if(q==="his")$("fy").focus();pinta();$("filtros").scrollIntoView({behavior:"smooth"})}});
 fetch("data/convocatorias.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-if(j.items&&j.items.length){D=prepara(j.items);if(j.actualizado){$("cuenta").dataset.act=new Date(j.actualizado).toLocaleDateString("es-ES")}}else throw 0
+if(j.items&&j.items.length){D=prepara(j.items);if(j.actualizado)$("cuenta").dataset.act=new Date(j.actualizado).toLocaleDateString("es-ES")}else throw 0
 }).catch(function(){D=prepara(EJEMPLO);$("aviso").hidden=false}).then(function(){anios();$("nc").textContent=D.length;pinta()});
 </script>
 </body>
 </html>
+
