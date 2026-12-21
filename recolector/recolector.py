@@ -5,7 +5,7 @@ Uso diario:      python recolector/recolector.py
 Rellenar pasado: python recolector/recolector.py --desde 2023-01-01 --hasta 2026-12-21
 BOPA historico:  python recolector/recolector.py --bopa-xml URL_O_RUTA_DEL_XML_ANUAL --sin-boe
 """
-import argparse, json, os, re, sys, time, datetime as dt
+import argparse, csv, hashlib, io, json, os, re, sys, time, unicodedata, datetime as dt
 import urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -15,8 +15,8 @@ UA = {"User-Agent": "oposiciones-recolector/1.0"}
 BOE_API = "https://www.boe.es/datosabiertos/api/boe/sumario/{f}"
 BOE_SECCIONES = {"2B"}  # II.B Oposiciones y concursos
 
-SI = re.compile(r"convoca|proceso[s]? selectiv|oposici|pruebas selectivas|bases (generales|espec|que han de regir|reguladoras)|oferta de empleo p[úu]blico|concurso-oposici", re.I)
-NO = re.compile(r"admitid|excluid|tribunal|nombra|resultado|adjudica|correcci[oó]n de errores|aprobad|libre designaci[oó]n|concurso de m[ée]ritos|concurso de traslados|provisi[oó]n de puestos|toma de posesi[oó]n|desierto|subvenci|ayudas|premios|becas", re.I)
+SI = re.compile(r"proceso[s]? selectiv|pruebas selectivas|oposici|concurso-oposici|oferta de empleo p[úu]blico|(convoca|bases)[^.]{0,120}plazas?", re.I)
+NO = re.compile(r"admitid|excluid|tribunal|nombra|resultado|adjudica|correcci[oó]n de errores|aprobad|libre designaci[oó]n|concurso de m[ée]ritos|concurso de traslados|provisi[oó]n de puestos|toma de posesi[oó]n|desierto|subvenci|ayudas|premios|becas|bolsa|concurso (general|espec[ií]fico|de acceso)|cuerpos docentes universitarios|comisi[oó]n de servicios|adscripci[oó]n|movilidad|traslado", re.I)
 EMPLEO = re.compile(r"plaza|puesto|personal|cuerpo|escala|funcionari|laboral|bolsa|proceso selectivo|oposici", re.I)
 ASTUR = re.compile(r"asturias|oviedo|gij[oó]n|avil[eé]s|langreo|mieres|siero|sespa|llanera|castrill[oó]n|corvera|carre[ñn]o|llanes|cangas del narcea|cangas de on[ií]s|villaviciosa|ribadesella|laviana", re.I)
 TIPOS = [
@@ -187,12 +187,123 @@ def bopa_dia(dia):
     return bopa_xml(plantilla.format(y=f"{dia:%Y}", m=f"{dia:%m}", d=f"{dia:%d}"))
 
 
+# ---------------- BOPA: archivos anuales CSV (datos abiertos) ----------------
+BASE_BOPA = "https://descargas.asturias.es/asturias/opendata/LegislacionyJusticia/"
+csv.field_size_limit(10**7)
+FECHA_RX = re.compile(r"(20\d{2})-(\d{2})-(\d{2})|(\d{1,2})/(\d{1,2})/(20\d{2})|^(20\d{2})(\d{2})(\d{2})$")
+
+
+def urls_bopa(y):
+    if y >= 2024:
+        return [f"{BASE_BOPA}BOPA2019-28/dataset-sum-bopa-{y}.csv", f"{BASE_BOPA}BOPA2019-28/dataset-sum_bopa_{y}.csv"]
+    if y >= 2019:
+        return [f"{BASE_BOPA}BOPA2019-28/dataset-sum_bopa_{y}.csv"]
+    return [f"{BASE_BOPA}BOPA2009-18/dataset-sum_bopa_{y}.csv"]
+
+
+def sin_acentos(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+
+
+def a_fecha(v):
+    m = FECHA_RX.search((v or "").strip())
+    if not m:
+        return None
+    try:
+        if m.group(1):
+            return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        if m.group(4):
+            return dt.date(int(m.group(6)), int(m.group(5)), int(m.group(4)))
+        return dt.date(int(m.group(7)), int(m.group(8)), int(m.group(9)))
+    except ValueError:
+        return None
+
+
+def leer_csv(raw):
+    txt = None
+    for enc in ("utf-8-sig", "utf-8", "latin-1"):
+        try:
+            txt = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    try:
+        dial = csv.Sniffer().sniff(txt[:5000], delimiters=";,\t|")
+    except Exception:
+        dial = csv.excel
+    rdr = csv.DictReader(io.StringIO(txt), dialect=dial)
+    return [c for c in (rdr.fieldnames or []) if c], list(rdr)
+
+
+def columnas(campos, filas):
+    mues = filas[:300]
+    norm = {c: sin_acentos(c) for c in campos}
+
+    def media(c):
+        return sum(len(f.get(c) or "") for f in mues) / max(len(mues), 1)
+
+    def busca(palabras):
+        return [c for c, n in norm.items() if any(p in n for p in palabras)]
+
+    tit = busca(("titulo", "sumario", "disposicion", "texto", "asunto", "descripcion", "resumen", "contenido")) or list(norm)
+    tit = max(tit, key=media)
+    fec = sorted(busca(("fecha", "date")), key=lambda c: 0 if any(p in norm[c] for p in ("public", "bopa", "boletin")) else 1)
+    if not fec:
+        fec = [c for c in norm if sum(1 for f in mues if a_fecha(f.get(c))) > len(mues) * 0.8]
+    org = busca(("organismo", "departamento", "entidad", "emisor", "autoridad", "consejeria", "seccion"))
+    return tit, (fec[0] if fec else None), (org[0] if org else None)
+
+
+def bopa_csv(origen):
+    """Devuelve None si el archivo no existe, o la lista (puede estar vacia) de convocatorias."""
+    raw = Path(origen).read_bytes() if os.path.exists(origen) else http(origen)
+    if not raw:
+        return None
+    campos, filas = leer_csv(raw)
+    if not filas:
+        print(f"  BOPA {origen.split('/')[-1]}: archivo vacio o ilegible", file=sys.stderr)
+        return []
+    tit, fec, org = columnas(campos, filas)
+    print(f"  BOPA {origen.split('/')[-1]}: {len(filas)} filas. Columnas: {campos}")
+    print(f"  Columna de titulo: {tit!r} | fecha: {fec!r} | organismo: {org!r}")
+    out = []
+    for f in filas:
+        titulo = (f.get(tit) or "").strip()
+        if not es_convocatoria(titulo):
+            continue
+        blob = " ".join(str(v) for v in f.values() if v)
+        dia = a_fecha(f.get(fec)) if fec else None
+        dia = dia or a_fecha(blob)
+        if not dia:
+            continue
+        cod = re.search(r"\b(20\d{2})-(\d{4,5})\b", blob)
+        enlace = re.search(r"https?://\S+", blob)
+        if cod:
+            id_ = "BOPA-" + cod.group(0)
+            url = f"https://www.asturias.es/bopa/{dia:%Y/%m/%d}/{cod.group(0)}.pdf"
+        else:
+            id_ = "BOPA-" + hashlib.sha1((titulo + str(dia)).encode()).hexdigest()[:10]
+            url = enlace.group(0) if enlace else "https://www.asturias.es/bopa"
+        dep = (f.get(org) or "").strip() if org else ""
+        out.append(registro(id_, titulo, dep or "Principado de Asturias", dia, url, "BOPA", True))
+    print(f"  -> {len(out)} convocatorias reconocidas")
+    if out:
+        print("  Ejemplo:", out[0]["t"][:110], "|", out[0]["pub"], "|", out[0]["url"])
+    return out
+
+
+def grupo_de(titulo, tipo):
+    g = re.search(r"\b(?:sub)?grupo\s*(A1|A2|C1|C2|E)\b", titulo, re.I)
+    return g.group(1).upper() if g else GRUPO_DEF.get(tipo, "")
+
+
 # ---------------- principal ----------------
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dias", type=int, default=3, help="dias hacia atras (por defecto 3, para no perder ninguno)")
     ap.add_argument("--desde"); ap.add_argument("--hasta")
     ap.add_argument("--bopa-xml", action="append", default=[], help="XML anual del BOPA (URL o ruta)")
+    ap.add_argument("--bopa-anios", nargs="*", type=int, default=[], help="anios del BOPA a cargar, p. ej. 2019 2020 2021")
     ap.add_argument("--sin-boe", action="store_true"); ap.add_argument("--sin-bopa", action="store_true")
     a = ap.parse_args()
 
@@ -201,8 +312,20 @@ def main():
     desde = dt.date.fromisoformat(a.desde) if a.desde else hasta - dt.timedelta(days=a.dias)
 
     previo = json.loads(DATA.read_text("utf-8")) if DATA.exists() else {"items": []}
-    todos = {i["id"]: i for i in previo.get("items", [])}
+    todos, descartadas = {}, 0
+    for i in previo.get("items", []):   # limpia y reclasifica lo ya guardado con el filtro actual
+        if not es_convocatoria(i["t"]):
+            descartadas += 1
+            continue
+        i["tipo"] = clasifica(i["t"])
+        i["g"] = grupo_de(i["t"], i["tipo"])
+        i["a"] = "Asturias" if (i.get("bol") == "BOPA" or ASTUR.search(i["t"] + " " + i.get("o", ""))) else "España"
+        todos[i["id"]] = i
+    if descartadas:
+        print(f"Limpieza: {descartadas} elementos que no eran convocatorias de empleo, eliminados")
     nuevos = 0
+    if a.bopa_anios and not a.desde:
+        a.sin_boe = True
 
     def anota(regs):
         nonlocal nuevos
@@ -221,6 +344,16 @@ def main():
         d += dt.timedelta(days=1)
     for x in a.bopa_xml:
         anota(bopa_xml(x))
+    for y in a.bopa_anios:
+        regs = None
+        for u in urls_bopa(y):
+            regs = bopa_csv(u)
+            if regs is not None:
+                break
+        if regs is None:
+            print(f"  BOPA {y}: archivo no disponible todavia")
+        else:
+            anota(regs)
 
     items = sorted(todos.values(), key=lambda i: (i["pub"], i["id"]), reverse=True)
     DATA.parent.mkdir(parents=True, exist_ok=True)
