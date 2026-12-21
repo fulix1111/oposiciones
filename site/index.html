@@ -128,12 +128,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <div class="hero"><div><div class="eyebrow">TU PRÓXIMO PASO EMPIEZA AQUÍ</div><h1>Encuentra una oposición <span>que encaje contigo.</span></h1><p>Convocatorias oficiales y explicaciones sencillas, para que sepas qué te espera antes de empezar.</p><a class="cta" href="#filtros">Ver convocatorias ↘</a></div>
 <svg viewBox="0 0 260 230" aria-hidden="true"><circle cx="170" cy="70" r="58" fill="#c3da7a"/><ellipse cx="190" cy="250" rx="170" ry="90" fill="#2f5e4c"/><polygon points="40,110 130,70 220,110" fill="#ece8d6"/><rect x="48" y="112" width="164" height="12" fill="#ece8d6"/><g fill="#e4dfca"><rect x="58" y="126" width="20" height="70"/><rect x="96" y="126" width="20" height="70"/><rect x="144" y="126" width="20" height="70"/><rect x="182" y="126" width="20" height="70"/></g><rect x="40" y="196" width="180" height="16" fill="#d3ceb6"/></svg></div>
 <div class="accesos"><button class="acc" data-q="ast"><i>◎</i><span><b>Asturias</b><small>BOPA y ayuntamientos</small></span></button><button class="acc" data-q="esp"><i>↗</i><span><b>Toda España</b><small>Publicadas en el BOE</small></span></button><button class="acc" data-q="his"><i>◷</i><span><b>Años anteriores</b><small>Busca por año</small></span></button></div>
+<p class="caja" style="font-size:14px">Sobre Asturias: aquí salen las convocatorias del BOE y el histórico del BOPA publicado como datos abiertos. Ese histórico llega con retraso, por años, así que para lo más reciente mira también el <a href="https://www.asturias.es/bopa" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">BOPA oficial ↗</a>.</p>
 <div class="filtros" id="filtros">
 <div class="q"><label for="fq">Buscar</label><input id="fq" type="search" placeholder="Ejemplo: auxiliar, Oviedo, Gijón…"></div>
 <div><label for="fa">Dónde</label><select id="fa"><option value="">Todos</option><option>Asturias</option><option>España</option></select></div>
 <div><label for="ft">Organismo</label><select id="ft"></select></div>
 <div><label for="fy">Año</label><select id="fy"></select></div>
-<div><label for="fg">Grupo</label><select id="fg"><option value="">Todos</option><option>A1</option><option>A2</option><option>C1</option><option>C2</option><option>E</option></select></div>
+<div><label for="fg">Grupo</label><select id="fg"><option value="">Todos</option><option>A1</option><option>A2</option><option>C1</option><option>C2</option><option>E</option><option value="-">Sin indicar</option></select></div>
 <div><label for="fe">Plazo</label><select id="fe"><option value="">Todos</option><option value="ab">Abierto</option><option value="ce">Cerrado</option></select></div>
 </div>
 <p class="cuenta" id="cuenta" aria-live="polite"></p>
@@ -255,7 +256,7 @@ var LIM=50;
 function pinta(keep){if(!keep)LIM=50;
 var q=$("fq").value.trim().toLowerCase(),a=$("fa").value,t=$("ft").value,y=$("fy").value,g=$("fg").value,e=$("fe").value;
 var r=D.filter(function(c){var ab=new Date(c.fin+"T23:59:59")>=HOY;
-return(!q||(c.t+" "+c.o+" "+c.tipo).toLowerCase().indexOf(q)>=0)&&(!a||c.a===a)&&(!t||c.s===t)&&(!y||c.y==y)&&(!g||c.g===g)&&(!e||(e==="ab")===ab)}).sort(function(x,z){return z.pub.localeCompare(x.pub)});
+return(!q||(c.t+" "+c.o+" "+c.tipo).toLowerCase().indexOf(q)>=0)&&(!a||c.a===a)&&(!t||c.s===t)&&(!y||c.y==y)&&(!g||(g==="-"?!c.g:c.g===g))&&(!e||(e==="ab")===ab)}).sort(function(x,z){return z.pub.localeCompare(x.pub)});
 $("cuenta").textContent=r.length+(r.length===1?" convocatoria":" convocatorias")+($("cuenta").dataset.act?" · actualizado el "+$("cuenta").dataset.act:"");
 $("lista").innerHTML=r.length?r.slice(0,LIM).map(function(c){var ab=new Date(c.fin+"T23:59:59")>=HOY;var url=c.url||(c.bol==="BOE"?"https://www.boe.es":"https://www.asturias.es/bopa");
 return'<article class="conv"><div class="fila"><h3>'+esc(c.t)+'</h3><span class="tag'+(ab?" ab":"")+'">'+(ab?"Plazo abierto":"Plazo cerrado")+'</span></div><div class="meta"><span>'+esc(c.o)+'</span><span>'+esc(c.a)+'</span><span>'+(c.g?"Grupo "+c.g:"Grupo: ver bases")+'</span><span>'+(c.p?c.p+" plazas":"Plazas: ver bases")+'</span></div><div class="meta"><span>Publicada: '+fmt(c.pub)+'</span><span>'+(c.fin_est?"Plazo aprox. hasta: ":"Plazo hasta: ")+fmt(c.fin)+'</span><span>'+c.bol+'</span></div><div class="meta"><a href="'+url+'" target="_blank" rel="noopener">Ver el texto oficial en el '+c.bol+' ↗</a></div></article>'}).join("")+(r.length>LIM?'<button class="btn" data-mas="1">Mostrar más ('+(r.length-LIM)+' restantes)</button>':""):'<div class="vacio">No hay convocatorias con estos filtros. Prueba a quitar alguno.</div>'}
