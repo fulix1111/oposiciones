@@ -7,6 +7,7 @@ on:
     inputs:
       desde: { description: "Desde (AAAA-MM-DD), vacío = últimos días", required: false }
       hasta: { description: "Hasta (AAAA-MM-DD), vacío = hoy", required: false }
+      bopa_anios: { description: "Años del BOPA a cargar, separados por espacios (ej. 2019 2020 2021 2022 2023 2024 2025)", required: false }
   push:
     branches: [main]
     paths: ["site/index.html"]
@@ -34,6 +35,7 @@ jobs:
           ARGS=""
           [ -n "${{ inputs.desde }}" ] && ARGS="$ARGS --desde ${{ inputs.desde }}"
           [ -n "${{ inputs.hasta }}" ] && ARGS="$ARGS --hasta ${{ inputs.hasta }}"
+          [ -n "${{ inputs.bopa_anios }}" ] && ARGS="$ARGS --bopa-anios ${{ inputs.bopa_anios }}"
           python recolector/recolector.py $ARGS
       - name: Guardar datos
         run: |
